@@ -6,7 +6,7 @@ Since 9 Feb 2026, new rooftop solar connections in Pakistan get net billing, not
 
 - **Live demo:** https://abbasmomand98-jpg.github.io/solarpak-rooftop-solar-payback-checker/
 - **Code:** https://github.com/abbasmomand98-jpg/solarpak-rooftop-solar-payback-checker
-- **Full case study:** BEHANCE_URL
+- **Full case study:** https://www.behance.net/gallery/260614911/SolarPak-Rooftop-Solar-Payback-Checker-(UX-Concept)
 
 ## The four tabs
 
