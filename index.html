@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarPak — Rooftop Solar Payback Checker (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">S</span> SolarPak</div>
+  <p class="tagline">Export pays Rs 8.13. Self-use saves Rs 46. — rooftop solar payback checker for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — Rashid Mehmood, 48, Lahore, family of 6, his sample 600 units/month and the sample 5kW quote of Rs 650,000 are sample data for this UX concept demo. Since 9 Feb 2026 new rooftop connections get net billing, not 1:1 net metering: export is credited at Rs 8.13/unit (2026 figure; NEPRA can revise). Generation (4.2 units/kW/day average) is a labelled assumption, not a guarantee. This is not financial advice — confirm the current export rate and your eligibility with your DISCO / K-Electric in writing. Unofficial concept, not affiliated with NEPRA or any DISCO.</p>
+</header>
+
+<nav class="tabs" aria-label="SolarPak sections">
+  <button id="tab-checker" class="tab-btn active" data-tab="checker">Checker</button>
+  <button id="tab-planner" class="tab-btn" data-tab="planner">Planner</button>
+  <button id="tab-rates" class="tab-btn" data-tab="rates">Rates</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Spotter</button>
+</nav>
+
+<main>
+  <section class="card" id="section-checker">
+    <p class="eyebrow">CHECKER — SELF-USE AT RS 46, EXPORT AT RS 8.13</p>
+    <h2>Export pays Rs 8.13. Self-use saves Rs 46.</h2>
+    <p class="hint">Sample: a 5kW system at a Rs 650,000 quote makes about 630 units/month (assumption: 4.2 units/kW/day). At 60% self-use that is 378 units saving the sample import rate of Rs 46 and 252 units exported at Rs 8.13 — Rs 19,437/month, payback about 33.4 months (2.8 years). Enter your system, quote, self-use and import rate.</p>
+    <div class="verify-row">
+      <label>System size (kW)
+        <input id="check-kw" type="number" min="0" step="0.5" value="5">
+      </label>
+      <label>Quote (Rs, sample)
+        <input id="check-quote" type="number" min="0" step="1000" value="650000">
+      </label>
+      <label>Self-use (% of generation)
+        <input id="check-self" type="number" min="0" max="100" step="5" value="60">
+      </label>
+      <label>Import rate (Rs/unit, sample all-in)
+        <input id="check-import" type="number" min="0" step="1" value="46">
+      </label>
+      <button id="check-btn">Check the payback</button>
+    </div>
+    <div id="check-result"></div>
+    <p id="check-summary" class="hint"></p>
+    <div class="alert warn"><strong>OLD-RATE TRAP — RS 25.32 IS NOT FOR NEW CUSTOMERS</strong><p>Rs 25.32/unit surplus belongs to agreements from before 9 Feb 2026. Priced at that rate the sample system claims Rs 23,769/month — overstating monthly value by Rs 4,332 for a new connection. Get the export rate in writing before you sign.</p></div>
+  </section>
+
+  <section class="card" id="section-planner" style="display:none">
+    <p class="eyebrow">PLANNER — SIZE FOR DAYTIME USE, NOT FOR EXPORT</p>
+    <h2>Size for daytime. Not for export.</h2>
+    <p class="hint">Rashid Mehmood, 48, Lahore, family of 6 (sample): 600 units/month, 60% used in daytime = 360 daytime units. At 126 units per kW-month (assumption 4.2/day) that needs 2.86kW, so 3kW covers his daytime use — a 5kW quote is oversized for it, and the extra units export at only Rs 8.13. Change the units, daytime share or season.</p>
+    <div class="verify-row">
+      <label>Monthly units (sample)
+        <input id="plan-units" type="number" min="0" step="10" value="600">
+      </label>
+      <label>Daytime share (%)
+        <input id="plan-daytime" type="number" min="0" max="100" step="5" value="60">
+      </label>
+      <label>Season (assumption)
+        <select id="plan-season">
+          <option value="average" selected>Average — 4.2/kW/day</option>
+          <option value="winter">Winter — 3.4/kW/day</option>
+          <option value="summer">Summer — 5.0/kW/day</option>
+        </select>
+      </label>
+      <button id="plan-btn">Size my system</button>
+    </div>
+    <div id="plan-result"></div>
+    <h3>Before-you-sign checklist — 7 checks</h3>
+    <div id="checklist-list"></div>
+    <p id="checklist-progress"></p>
+    <div class="alert ok"><strong>RASHID MEHMOOD, 48, LAHORE — FAMILY OF 6 (SAMPLE)</strong><p>600 units/month, 60% daytime. Recommended 3kW for daytime use; the sample 5kW quote at Rs 650,000 pays back in about 33.4 months at 60% self-use — but only because self-use, not export, carries it.</p></div>
+  </section>
+
+  <section class="card" id="section-rates" style="display:none">
+    <p class="eyebrow">RATES — DATED FACTS, DEC 2026</p>
+    <h2>Net billing now. Export at Rs 8.13.</h2>
+    <p class="hint">Since 9 Feb 2026 (NEPRA Prosumer Regulations 2026, S.R.O. 251(I)/2026) new rooftop connections get net billing: export at Rs 8.13/unit (2026 figure; NEPRA can revise), agreement 5 years, three-phase 1kW–1MW only. Panels were Rs 40.90–43.25/W in Dec 2026. Every card below carries its date.</p>
+    <h3>Dated fact cards</h3>
+    <div id="rates-list"></div>
+    <h3>Worked examples at the canonical rates</h3>
+    <div id="trend-list"></div>
+    <div class="alert warn"><strong>CONFIRM IN WRITING BEFORE YOU PAY</strong><p>Export rate, three-phase eligibility, DISCO approval, paperwork cost and transformer capacity (DISCO stops new applications at 80%) — confirm the current export rate and eligibility with your DISCO / K-Electric in writing. Paperwork guides differ (Rs 25,000–45,000 in one Dec 2026 guide).</p></div>
+  </section>
+
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">SPOTTER — 8 TRAPS · SOLAR QUIZ</p>
+    <h2>Spot the trap. Before you sign.</h2>
+    <p class="hint">Eight statements. Call each one true or false, then check your score. 8 of 8 means no old-rate promise, oversized quote or single-phase surprise can fool you.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 8 traps</h3>
+    <div id="flags-list"></div>
+    <h3>The grounded facts, in one place</h3>
+    <div id="facts-strip"></div>
+    <div class="alert ok"><strong>EXPORT PAYS RS 8.13. SELF-USE SAVES RS 46.</strong><p>Size for daytime, price self-use and export separately, and get the rate in writing. (Rashid Mehmood, his 600 units and the Rs 650,000 quote are sample; generation is a labelled assumption; not financial advice.)</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>SolarPak is an unofficial UX concept by Muhammad Abbas Khan — not affiliated with NEPRA, any DISCO or K-Electric. Rashid Mehmood, his household and the sample quote are sample data; generation is a labelled assumption; rates are dated as labelled. Not financial advice — confirm the current export rate and eligibility with your DISCO / K-Electric in writing.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
